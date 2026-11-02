@@ -164,7 +164,7 @@ export default function Dashboard() {
           ))}
         </div>
 
-        {user.balanceActive && user.balanceActivatedAt && settlementDue && (
+        {user.balanceActive && user.balanceActivatedAt && settleEligibleMonthDate && (
           <div className="mt-8 glass rounded-3xl border border-gold/30 p-6 sm:p-8">
             <div className="text-xs uppercase tracking-widest text-gold">Settlement</div>
             <h2 className="mt-1 font-display text-2xl text-gradient-gold">Settlement Month</h2>
