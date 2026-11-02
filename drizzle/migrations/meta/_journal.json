@@ -15,6 +15,13 @@
       "when": 1793460530212,
       "tag": "0001_relax_settlement_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793614622518,
+      "tag": "0002_settlement_month_guard_monthly",
+      "breakpoints": true
     }
   ]
 }
