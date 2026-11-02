@@ -6,15 +6,18 @@ import { format } from "date-fns";
 import { auth, useAuth } from "@/lib/auth";
 import { CopyId } from "@/components/brand/CopyId";
 import { PaymentDialog, type PaymentChoice } from "@/components/brand/PaymentDialog";
-import { Calendar } from "@/components/ui/calendar";
+import { settlementEligibleMonth } from "@/lib/settlement";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Wallet, TrendingUp, Award, Camera, Mail, Phone, Cake, BadgeCheck, ArrowRight, CalendarIcon } from "lucide-react";
+
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default function Dashboard() {
   const { user, loading } = useAuth();
   const [pay, setPay] = useState<PaymentChoice | null>(null);
   const [settleOpen, setSettleOpen] = useState(false);
   const [settleDate, setSettleDate] = useState<Date | undefined>(undefined);
+  const [viewYear, setViewYear] = useState<number | undefined>(undefined);
   const [settleStatus, setSettleStatus] = useState("");
 
   if (loading) return null;
@@ -47,21 +50,16 @@ export default function Dashboard() {
   };
   const completionPct = Math.round((completion / 4) * 100);
   const activationAt = user.balanceActivatedAt ? new Date(user.balanceActivatedAt) : null;
-  const settlementDue = activationAt ? new Date(activationAt) : null;
-  if (settlementDue) settlementDue.setMonth(settlementDue.getMonth() + 11);
-  // Earliest selectable settlement date: exactly 11 months after this member's balance activation.
-  const settleEligible = settlementDue
-    ? new Date(settlementDue.getFullYear(), settlementDue.getMonth(), settlementDue.getDate())
-    : null;
-  const canChangeSettlement = Boolean(settleEligible && Date.now() >= settleEligible.getTime());
+  // Earliest selectable settlement month: the month 11 months after this member's balance activation.
+  const settleEligibleMonthDate = user.balanceActivatedAt ? settlementEligibleMonth(user.balanceActivatedAt) : null;
   const settlementMonthLabel = user.settlementMonth
-    ? new Date(`${user.settlementMonth}T00:00:00`).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })
+    ? new Date(`${user.settlementMonth.slice(0, 7)}-01T00:00:00`).toLocaleDateString(undefined, { month: "long", year: "numeric" })
     : "Not set";
   const saveSettlementMonth = async () => {
     if (!settleDate) return;
     setSettleStatus("Saving...");
     try {
-      await auth.updateProfile({ fullName: user.fullName, settlementMonth: format(settleDate, "yyyy-MM-dd") });
+      await auth.updateProfile({ fullName: user.fullName, settlementMonth: format(settleDate, "yyyy-MM") });
       setSettleStatus("Settlement month updated.");
       setTimeout(() => window.location.reload(), 700);
     } catch (error) {
