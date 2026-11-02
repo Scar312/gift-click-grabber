@@ -174,34 +174,69 @@ export default function Dashboard() {
             <div className="mt-3 font-display text-xl text-gradient-gold">{settlementMonthLabel}</div>
             {settleDate === undefined ? (
               <div className="mt-4">
-                <Popover open={settleOpen} onOpenChange={setSettleOpen}>
+                <Popover open={settleOpen} onOpenChange={(open) => {
+                  if (open && viewYear === undefined) {
+                    const eligibleYear = settleEligibleMonthDate?.getFullYear() ?? new Date().getFullYear();
+                    setViewYear(Math.max(eligibleYear, new Date().getFullYear()));
+                  }
+                  setSettleOpen(open);
+                }}>
                   <PopoverTrigger asChild>
                     <button className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-6 py-2.5 text-sm font-semibold text-gold hover:bg-gold/10">
                       <CalendarIcon className="h-4 w-4" /> Pick Settlement Month
                     </button>
                   </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={settleDate}
-                      onSelect={(d) => { setSettleDate(d); setSettleOpen(false); }}
-                      disabled={(date) => (settleEligible ? date < settleEligible : false)}
-                      defaultMonth={settleEligible ?? undefined}
-                      initialFocus
-                      className="p-3 pointer-events-auto"
-                    />
+                  <PopoverContent className="w-auto p-4" align="start">
+                    <div className="pointer-events-auto w-64">
+                      <div className="flex items-center justify-between">
+                        <button
+                          type="button"
+                          aria-label="Previous year"
+                          onClick={() => setViewYear((y) => (y ?? new Date().getFullYear()) - 1)}
+                          className="grid h-8 w-8 place-items-center rounded-full border border-border text-muted-foreground hover:bg-gold/10 hover:text-gold"
+                        >
+                          ‹
+                        </button>
+                        <div className="font-display text-lg">{viewYear ?? new Date().getFullYear()}</div>
+                        <button
+                          type="button"
+                          aria-label="Next year"
+                          onClick={() => setViewYear((y) => (y ?? new Date().getFullYear()) + 1)}
+                          className="grid h-8 w-8 place-items-center rounded-full border border-border text-muted-foreground hover:bg-gold/10 hover:text-gold"
+                        >
+                          ›
+                        </button>
+                      </div>
+                      <div className="mt-3 grid grid-cols-3 gap-2">
+                        {MONTH_NAMES.map((name, index) => {
+                          const month = new Date(viewYear ?? new Date().getFullYear(), index, 1);
+                          const disabled = settleEligibleMonthDate ? month < settleEligibleMonthDate : false;
+                          return (
+                            <button
+                              key={name}
+                              type="button"
+                              disabled={disabled}
+                              onClick={() => { setSettleDate(month); setSettleOpen(false); }}
+                              className="rounded-lg border border-border px-2 py-2 text-sm enabled:hover:border-gold/60 enabled:hover:bg-gold/10 enabled:hover:text-gold disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                              {name}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </PopoverContent>
                 </Popover>
-                {settleEligible && !canChangeSettlement && (
+                {settleEligibleMonthDate && (
                   <p className="mt-3 text-sm text-muted-foreground">
-                    Your earliest settlement date is {settleEligible.toLocaleDateString()} — earlier dates stay disabled until your 11-month period ends.
+                    Your earliest settlement month is {settleEligibleMonthDate.toLocaleDateString(undefined, { month: "long", year: "numeric" })} — earlier months stay disabled until your 11-month period ends.
                   </p>
                 )}
               </div>
             ) : (
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <div className="rounded-xl border border-gold/40 bg-gold/10 px-4 py-2.5 text-sm text-gold">
-                  {format(settleDate!, "PPP")}
+                  {format(settleDate!, "MMMM yyyy")}
                 </div>
                 <button onClick={saveSettlementMonth} className="rounded-full bg-gradient-gold px-5 py-2.5 text-sm font-semibold text-navy-deep">Save</button>
                 <button onClick={() => { setSettleDate(undefined); setSettleStatus(""); }} className="rounded-full border border-border px-5 py-2.5 text-sm text-muted-foreground">Cancel</button>
