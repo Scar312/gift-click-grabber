@@ -80,7 +80,7 @@ export default function Plans() {
         </div>
 
         <h2 id="december-protein" className="mt-20 scroll-mt-24 flex items-center gap-2 font-display text-2xl"><Gift className="h-6 w-6 text-gold" /> December Protein</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Payable in 2 installments or in full.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Payable in 2 installments or in full. <span className="text-gold">Available from December 1 — selection opens soon.</span></p>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {PROTEIN.map((x) => (
             <div key={x.id} className="rounded-2xl border border-gold/15 bg-card/60 p-6 backdrop-blur transition-all hover:border-gold/40 hover:shadow-gold">
@@ -95,6 +95,7 @@ export default function Plans() {
         </div>
       </section>
       <PaymentDialog choice={choice} onClose={() => setChoice(null)} />
+      <DecemberProteinNotice open={proteinNotice} onClose={() => setProteinNotice(false)} />
     </SiteLayout>
   );
 }
