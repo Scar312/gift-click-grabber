@@ -145,7 +145,7 @@ export default function Dashboard() {
           </ul>
           <div className="mt-4 rounded-2xl border border-gold/20 bg-gold/5 p-4 text-sm">
             <strong className="text-gold">December Protein</strong> — ₦100,000 Big Goat · ₦50,000 for 3 Big Broilers · ₦50,000 for 7 Big Layers, payable in 2 installments.
-            <Link to="/plans#december-protein" className="ml-2 text-gold underline">Pick one</Link>
+            <button onClick={() => setProteinNotice(true)} className="ml-2 text-gold underline hover:text-gold/80">Pick one</button>
           </div>
           {missing.length > 0 && (
             <p className="mt-4 text-sm text-muted-foreground">Reminder: please add your {missing.join(", ")} on your <Link to="/profile" className="text-gold underline">profile</Link>.</p>
