@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 import { SiteLayout } from "@/components/brand/SiteLayout";
+import { DecemberProteinNotice } from "@/components/brand/DecemberProteinNotice";
 import { useState } from "react";
 import { format } from "date-fns";
 import { auth, useAuth } from "@/lib/auth";
