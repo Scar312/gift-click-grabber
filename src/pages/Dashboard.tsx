@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 import { SiteLayout } from "@/components/brand/SiteLayout";
+import { DecemberProteinNotice } from "@/components/brand/DecemberProteinNotice";
 import { useState } from "react";
 import { format } from "date-fns";
 import { auth, useAuth } from "@/lib/auth";
@@ -15,6 +16,7 @@ const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Se
 export default function Dashboard() {
   const { user, loading } = useAuth();
   const [pay, setPay] = useState<PaymentChoice | null>(null);
+  const [proteinNotice, setProteinNotice] = useState(false);
   const [settleOpen, setSettleOpen] = useState(false);
   const [settleDate, setSettleDate] = useState<Date | undefined>(undefined);
   const [viewYear, setViewYear] = useState<number | undefined>(undefined);
@@ -143,7 +145,7 @@ export default function Dashboard() {
           </ul>
           <div className="mt-4 rounded-2xl border border-gold/20 bg-gold/5 p-4 text-sm">
             <strong className="text-gold">December Protein</strong> — ₦100,000 Big Goat · ₦50,000 for 3 Big Broilers · ₦50,000 for 7 Big Layers, payable in 2 installments.
-            <Link to="/plans#december-protein" className="ml-2 text-gold underline">Pick one</Link>
+            <button onClick={() => setProteinNotice(true)} className="ml-2 text-gold underline hover:text-gold/80">Pick one</button>
           </div>
           {missing.length > 0 && (
             <p className="mt-4 text-sm text-muted-foreground">Reminder: please add your {missing.join(", ")} on your <Link to="/profile" className="text-gold underline">profile</Link>.</p>
@@ -261,6 +263,7 @@ export default function Dashboard() {
           )}
         </div>
       </section>
+      <DecemberProteinNotice open={proteinNotice} onClose={() => setProteinNotice(false)} />
     </SiteLayout>
   );
 }

@@ -1,6 +1,7 @@
 import { SiteLayout } from "@/components/brand/SiteLayout";
 import { RANKS, SAVINGS_PLANS } from "@/lib/thv-data";
 import { CheckCircle2, ArrowRight, Award, PiggyBank, Gift } from "lucide-react";
+import { DecemberProteinNotice } from "@/components/brand/DecemberProteinNotice";
 
 const PROTEIN = [
   { id: "protein-goat", name: "Big Goat", price: 100000 },
@@ -13,6 +14,7 @@ import { PaymentDialog, type PaymentChoice } from "@/components/brand/PaymentDia
 
 export default function Plans() {
   const [choice, setChoice] = useState<PaymentChoice | null>(null);
+  const [proteinNotice, setProteinNotice] = useState(false);
 
   return (
     <SiteLayout>
@@ -78,21 +80,22 @@ export default function Plans() {
         </div>
 
         <h2 id="december-protein" className="mt-20 scroll-mt-24 flex items-center gap-2 font-display text-2xl"><Gift className="h-6 w-6 text-gold" /> December Protein</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Payable in 2 installments or in full.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Payable in 2 installments or in full. <span className="text-gold">Available from December 1 — selection opens soon.</span></p>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {PROTEIN.map((x) => (
             <div key={x.id} className="rounded-2xl border border-gold/15 bg-card/60 p-6 backdrop-blur transition-all hover:border-gold/40 hover:shadow-gold">
               <h3 className="font-display text-xl">{x.name}</h3>
               <div className="mt-2 font-display text-3xl text-gradient-gold">₦{x.price.toLocaleString()}</div>
               <div className="mt-6 grid gap-2">
-                <Button onClick={() => setChoice({ id: x.id, name: `December Protein — ${x.name}`, price: x.price, type: "installment", installments: 2 })} variant="outline" className="w-full rounded-full border-gold/40 text-gold">2 Installments · ₦{(x.price / 2).toLocaleString()}</Button>
-                <Button onClick={() => setChoice({ id: x.id, name: `December Protein — ${x.name}`, price: x.price, type: "outright" })} className="w-full rounded-full bg-gradient-gold text-navy-deep">Outright Payment <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                <Button onClick={() => setProteinNotice(true)} variant="outline" className="w-full rounded-full border-gold/40 text-gold">2 Installments · ₦{(x.price / 2).toLocaleString()}</Button>
+                <Button onClick={() => setProteinNotice(true)} className="w-full rounded-full bg-gradient-gold text-navy-deep">Outright Payment <ArrowRight className="ml-2 h-4 w-4" /></Button>
               </div>
             </div>
           ))}
         </div>
       </section>
       <PaymentDialog choice={choice} onClose={() => setChoice(null)} />
+      <DecemberProteinNotice open={proteinNotice} onClose={() => setProteinNotice(false)} />
     </SiteLayout>
   );
 }
