@@ -263,6 +263,7 @@ export default function Dashboard() {
           )}
         </div>
       </section>
+      <DecemberProteinNotice open={proteinNotice} onClose={() => setProteinNotice(false)} />
     </SiteLayout>
   );
 }
