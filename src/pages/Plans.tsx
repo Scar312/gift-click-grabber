@@ -1,6 +1,7 @@
 import { SiteLayout } from "@/components/brand/SiteLayout";
 import { RANKS, SAVINGS_PLANS } from "@/lib/thv-data";
 import { CheckCircle2, ArrowRight, Award, PiggyBank, Gift } from "lucide-react";
+import { DecemberProteinNotice } from "@/components/brand/DecemberProteinNotice";
 
 const PROTEIN = [
   { id: "protein-goat", name: "Big Goat", price: 100000 },
