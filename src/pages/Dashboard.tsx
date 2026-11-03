@@ -16,6 +16,7 @@ const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Se
 export default function Dashboard() {
   const { user, loading } = useAuth();
   const [pay, setPay] = useState<PaymentChoice | null>(null);
+  const [proteinNotice, setProteinNotice] = useState(false);
   const [settleOpen, setSettleOpen] = useState(false);
   const [settleDate, setSettleDate] = useState<Date | undefined>(undefined);
   const [viewYear, setViewYear] = useState<number | undefined>(undefined);
