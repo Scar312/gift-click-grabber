@@ -14,6 +14,7 @@ import { PaymentDialog, type PaymentChoice } from "@/components/brand/PaymentDia
 
 export default function Plans() {
   const [choice, setChoice] = useState<PaymentChoice | null>(null);
+  const [proteinNotice, setProteinNotice] = useState(false);
 
   return (
     <SiteLayout>
@@ -86,8 +87,8 @@ export default function Plans() {
               <h3 className="font-display text-xl">{x.name}</h3>
               <div className="mt-2 font-display text-3xl text-gradient-gold">₦{x.price.toLocaleString()}</div>
               <div className="mt-6 grid gap-2">
-                <Button onClick={() => setChoice({ id: x.id, name: `December Protein — ${x.name}`, price: x.price, type: "installment", installments: 2 })} variant="outline" className="w-full rounded-full border-gold/40 text-gold">2 Installments · ₦{(x.price / 2).toLocaleString()}</Button>
-                <Button onClick={() => setChoice({ id: x.id, name: `December Protein — ${x.name}`, price: x.price, type: "outright" })} className="w-full rounded-full bg-gradient-gold text-navy-deep">Outright Payment <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                <Button onClick={() => setProteinNotice(true)} variant="outline" className="w-full rounded-full border-gold/40 text-gold">2 Installments · ₦{(x.price / 2).toLocaleString()}</Button>
+                <Button onClick={() => setProteinNotice(true)} className="w-full rounded-full bg-gradient-gold text-navy-deep">Outright Payment <ArrowRight className="ml-2 h-4 w-4" /></Button>
               </div>
             </div>
           ))}
