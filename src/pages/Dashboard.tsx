@@ -7,7 +7,7 @@ import { format } from "date-fns";
 import { auth, useAuth } from "@/lib/auth";
 import { CopyId } from "@/components/brand/CopyId";
 import { PaymentDialog, type PaymentChoice } from "@/components/brand/PaymentDialog";
-import { settlementEligibleMonth } from "@/lib/settlement";
+import { isFoodRewardRankPlan, settlementEligibleMonth } from "@/lib/settlement";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Wallet, TrendingUp, Award, Camera, Mail, Phone, Cake, BadgeCheck, ArrowRight, CalendarIcon } from "lucide-react";
 
@@ -52,6 +52,7 @@ export default function Dashboard() {
   };
   const completionPct = Math.round((completion / 4) * 100);
   const activationAt = user.balanceActivatedAt ? new Date(user.balanceActivatedAt) : null;
+  const hasFoodRewardRankPlan = isFoodRewardRankPlan(user.planId);
   // Earliest selectable settlement month: the month 11 months after this member's balance activation.
   const settleEligibleMonthDate = user.balanceActivatedAt ? settlementEligibleMonth(user.balanceActivatedAt) : null;
   const settlementMonthLabel = user.settlementMonth
@@ -166,7 +167,7 @@ export default function Dashboard() {
           ))}
         </div>
 
-        {user.balanceActive && user.balanceActivatedAt && settleEligibleMonthDate && (
+        {hasFoodRewardRankPlan && user.balanceActive && user.balanceActivatedAt && settleEligibleMonthDate && (
           <div className="mt-8 glass rounded-3xl border border-gold/30 p-6 sm:p-8">
             <div className="text-xs uppercase tracking-widest text-gold">Settlement</div>
             <h2 className="mt-1 font-display text-2xl text-gradient-gold">Settlement Month</h2>

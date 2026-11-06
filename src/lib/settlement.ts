@@ -1,4 +1,10 @@
 import { addMonths } from "date-fns";
+import { RANKS } from "@/lib/thv-data";
+
+/** Settlement-month selection is available only for food reward rank plans. */
+export function isFoodRewardRankPlan(planId?: string): boolean {
+  return RANKS.some((rank) => rank.id === planId);
+}
 
 /**
  * Earliest settlement month a member can pick: the month 11 months after

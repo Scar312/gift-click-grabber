@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { settlementEligibleMonth } from "@/lib/settlement";
+import { isFoodRewardRankPlan, settlementEligibleMonth } from "@/lib/settlement";
+
+describe("isFoodRewardRankPlan", () => {
+  it("allows settlement selection for food reward ranks only", () => {
+    expect(isFoodRewardRankPlan("master")).toBe(true);
+    expect(isFoodRewardRankPlan("chief")).toBe(true);
+    expect(isFoodRewardRankPlan("odogwu")).toBe(true);
+    expect(isFoodRewardRankPlan("ijele")).toBe(true);
+    expect(isFoodRewardRankPlan("plan-a-installment")).toBe(false);
+    expect(isFoodRewardRankPlan("plan-b-outright")).toBe(false);
+    expect(isFoodRewardRankPlan(undefined)).toBe(false);
+  });
+});
 
 describe("settlementEligibleMonth", () => {
   it("is the first day of the month 11 months after balance activation", () => {
