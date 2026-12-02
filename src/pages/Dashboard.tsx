@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 import { SiteLayout } from "@/components/brand/SiteLayout";
-import { DecemberProteinNotice } from "@/components/brand/DecemberProteinNotice";
 import { useState } from "react";
 import { format } from "date-fns";
 import { auth, useAuth } from "@/lib/auth";
@@ -16,7 +15,6 @@ const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Se
 export default function Dashboard() {
   const { user, loading } = useAuth();
   const [pay, setPay] = useState<PaymentChoice | null>(null);
-  const [proteinNotice, setProteinNotice] = useState(false);
   const [settleOpen, setSettleOpen] = useState(false);
   const [settleDate, setSettleDate] = useState<Date | undefined>(undefined);
   const [viewYear, setViewYear] = useState<number | undefined>(undefined);
@@ -136,22 +134,9 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="mt-8 glass rounded-3xl border border-gold/30 p-6 sm:p-8">
-          <div className="text-xs uppercase tracking-widest text-gold">Announcement</div>
-          <h2 className="mt-1 font-display text-2xl text-gradient-gold">New Benefit Update</h2>
-          <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-            {["Outright Food Investment: 10% cashback at settlement", "Plan B Savings: 10% cashback at settlement", "6-month Outright Savings: 30% interest", "12-month Plan B: 45% interest"].map((b) => (
-              <li key={b} className="flex gap-2"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{b}</li>
-            ))}
-          </ul>
-          <div className="mt-4 rounded-2xl border border-gold/20 bg-gold/5 p-4 text-sm">
-            <strong className="text-gold">December Protein</strong> — ₦100,000 Big Goat · ₦50,000 for 3 Big Broilers · ₦50,000 for 7 Big Layers, payable in 2 installments.
-            <button onClick={() => setProteinNotice(true)} className="ml-2 text-gold underline hover:text-gold/80">Pick one</button>
-          </div>
-          {missing.length > 0 && (
-            <p className="mt-4 text-sm text-muted-foreground">Reminder: please add your {missing.join(", ")} on your <Link to="/profile" className="text-gold underline">profile</Link>.</p>
-          )}
-        </div>
+        {missing.length > 0 && (
+          <p className="mt-8 text-sm text-muted-foreground">Reminder: please add your {missing.join(", ")} on your <Link to="/profile" className="text-gold underline">profile</Link>.</p>
+        )}
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {[
@@ -264,7 +249,6 @@ export default function Dashboard() {
           )}
         </div>
       </section>
-      <DecemberProteinNotice open={proteinNotice} onClose={() => setProteinNotice(false)} />
     </SiteLayout>
   );
 }

@@ -1,0 +1,3 @@
+- [ ] Add a refined, THV-branded Christmas greeting and subtle seasonal accents.
+- [ ] Make the existing December Protein announcement visible site-wide and live, listing all three offers and two-installment terms.
+- [ ] Replace the coming-soon Protein buttons with the existing payment flow, then verify the affected screens and build.

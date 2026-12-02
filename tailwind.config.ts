@@ -27,6 +27,12 @@ export default {
           DEFAULT: "#1a2547",
           deep: "#0e1530",
         },
+        holiday: {
+          green: "hsl(var(--holiday-green))",
+          red: "hsl(var(--holiday-red))",
+          surface: "hsl(var(--holiday-surface))",
+          border: "hsl(var(--holiday-border))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

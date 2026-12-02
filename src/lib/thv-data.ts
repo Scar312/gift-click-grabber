@@ -56,6 +56,12 @@ export const SAVINGS_PLANS = [
   },
 ];
 
+export const PROTEIN_OFFERS = [
+  { id: "protein-goat", name: "Big Goat", price: 100000, installments: 2 },
+  { id: "protein-broilers", name: "3 Big Broiler Chickens", price: 50000, installments: 2 },
+  { id: "protein-layers", name: "7 Big Layer Chickens", price: 50000, installments: 2 },
+];
+
 export const FAQS = [
   { q: "What is Treasure Hunt Ventures all about?", a: "A wealth-building and food-reward investment platform helping individuals save smartly and enjoy tangible rewards through food packages at the end of each cycle." },
   { q: "How does the investment work?", a: "Choose a rank (Master, Chief, Odogwu, or Ijele Hunter), make installment payments for five months, and after 11 months receive food items worth more than your total investment." },

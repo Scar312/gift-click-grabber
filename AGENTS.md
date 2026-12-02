@@ -1,0 +1,1 @@
+- Keep shared seasonal and benefit announcements in one site-wide presentation component so public and member pages show the same current message.
