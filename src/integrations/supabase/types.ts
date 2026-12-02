@@ -28,6 +28,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount: number
@@ -84,6 +85,7 @@ export type Database = {
           updated_at: string
           wallet_balance: number
         }
+        ComputedFields: never
         Insert: {
           account_activated?: boolean
           account_id: string
