@@ -72,20 +72,23 @@ export default function Plans() {
         </div>
 
         <h2 id="december-protein" className="mt-20 scroll-mt-24 flex items-center gap-2 font-display text-2xl"><Gift className="h-6 w-6 text-holiday-green" /> December Protein — Now Live</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Each offer is payable in 2 installments. The button shows the amount for each installment.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Choose outright payment or split the total into 2 installments.</p>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {PROTEIN_OFFERS.map((x) => (
             <div key={x.id} className="rounded-2xl border border-gold/15 bg-card/60 p-6 backdrop-blur transition-all hover:border-gold/40 hover:shadow-gold">
               <h3 className="font-display text-xl">{x.name}</h3>
               <div className="mt-2 font-display text-3xl text-gradient-gold">₦{x.price.toLocaleString()}</div>
               <div className="mt-6 grid gap-2">
-                <Button
-                  onClick={() => setChoice({ id: x.id, name: x.name, price: x.price, type: "installment", installments: x.installments })}
-                  variant="outline"
-                  className="w-full rounded-full border-gold/40 text-gold"
-                >
-                  2 Installments · ₦{(x.price / x.installments).toLocaleString()} each
-                </Button>
+                {x.paymentOptions.map((type) => (
+                  <Button
+                    key={type}
+                    onClick={() => setChoice({ id: x.id, name: x.name, price: x.price, type, installments: x.installments })}
+                    variant={type === "installment" ? "outline" : "default"}
+                    className={type === "installment" ? "w-full rounded-full border-gold/40 text-gold" : "w-full rounded-full bg-gradient-gold text-navy-deep"}
+                  >
+                    {type === "installment" ? `2 Installments · ₦${(x.price / x.installments).toLocaleString()} each` : <>Outright Payment · ₦{x.price.toLocaleString()} <ArrowRight className="ml-2 h-4 w-4" /></>}
+                  </Button>
+                ))}
               </div>
             </div>
           ))}

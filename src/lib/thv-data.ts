@@ -57,9 +57,9 @@ export const SAVINGS_PLANS = [
 ];
 
 export const PROTEIN_OFFERS = [
-  { id: "protein-goat", name: "Big Goat", price: 100000, installments: 2 },
-  { id: "protein-broilers", name: "3 Big Broiler Chickens", price: 50000, installments: 2 },
-  { id: "protein-layers", name: "7 Big Layer Chickens", price: 50000, installments: 2 },
+  { id: "protein-goat", name: "Big Goat", price: 100000, installments: 2, paymentOptions: ["installment", "outright"] as const },
+  { id: "protein-broilers", name: "3 Big Broiler Chickens", price: 50000, installments: 2, paymentOptions: ["installment", "outright"] as const },
+  { id: "protein-layers", name: "7 Big Layer Chickens", price: 50000, installments: 2, paymentOptions: ["installment", "outright"] as const },
 ];
 
 export const FAQS = [

@@ -13,4 +13,12 @@ describe("December Protein offers", () => {
   it("sets each offer to two installments", () => {
     expect(PROTEIN_OFFERS.map(({ installments }) => installments)).toEqual([2, 2, 2]);
   });
+
+  it("makes both installment and outright payment available for every offer", () => {
+    expect(PROTEIN_OFFERS.map(({ paymentOptions }) => paymentOptions)).toEqual([
+      ["installment", "outright"],
+      ["installment", "outright"],
+      ["installment", "outright"],
+    ]);
+  });
 });

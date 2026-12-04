@@ -39,16 +39,14 @@ export function SiteAnnouncements() {
         <div className="mt-5 border-t border-gold/20 pt-4">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="font-display text-lg text-holiday-green">December Protein — Now Live</h3>
-            <p className="text-sm text-muted-foreground">Each offer is payable in 2 installments.</p>
+            <p className="text-sm text-muted-foreground">Choose outright payment or pay in 2 installments.</p>
           </div>
           <ul className="mt-2 grid gap-x-5 md:grid-cols-3">
             {PROTEIN_OFFERS.map((offer) => (
               <li key={offer.id} className="border-t border-border/70 py-3">
                 <p className="font-medium">{offer.name}</p>
-                <p className="mt-1 text-sm text-gold">₦{offer.price.toLocaleString()} total</p>
-                <p className="text-xs text-muted-foreground">
-                  2 installments of ₦{(offer.price / offer.installments).toLocaleString()}
-                </p>
+                <p className="mt-1 text-sm text-gold">Outright · ₦{offer.price.toLocaleString()}</p>
+                <p className="text-xs text-muted-foreground">Or 2 installments of ₦{(offer.price / offer.installments).toLocaleString()} each</p>
               </li>
             ))}
           </ul>
